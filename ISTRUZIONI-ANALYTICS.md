@@ -63,14 +63,27 @@ conforme GDPR senza banner). Traccia già questi eventi:
   in `assets/` (`system.css`/`system.js`, `ui/`, `motion/`, `layout/`, `moments/`,
   `diagrams/`, `backgrounds/`, `icons/icon.css`). Non vanno modificati: le regole
   della pagina stanno nel `<style>` in testa a `index.html`.
-- `assets/js/page.js` — lingua IT/EN (i **testi inglesi** sono nel dizionario `EN`
-  in cima al file; il cambio di lingua ricarica la pagina con `?lang=en` o
-  `?lang=it`), analytics e contatore visite.
+- `assets/js/page.js` (modulo ES) — lingua IT/EN (i **testi inglesi** sono nel dizionario
+  `EN` in cima al file; il cambio di lingua ricarica la pagina con `?lang=en` o
+  `?lang=it`), voce del menu della sezione sullo schermo, tema chiaro/scuro a pagina
+  aperta, analytics e contatore visite.
+- **Modern Web Guidance** (Google Chrome) applicata alla pagina:
+  - tema chiaro e scuro automatico, secondo il sistema;
+  - testi in `rem`, che seguono la dimensione del carattere scelta dal lettore;
+  - ritratto in AVIF;
+  - Content Security Policy;
+  - scrollspy con `aria-current`;
+  - `font-size-adjust` per il font di riserva.
+- **Content Security Policy** (il `<meta http-equiv>` in cima a `index.html`): gli
+  script in linea sono ammessi tramite il loro hash `sha256`. **Se ne modifichi uno**
+  (lingua, `m-enter`, `mo-js`), ricalcola l'hash e aggiornalo nella policy, altrimenti
+  il browser lo blocca. GoatCounter (`gc.zgo.at`, `*.goatcounter.com`) e il contatore
+  Abacus sono già ammessi.
 - Due animazioni legate allo scroll, ognuna nella sua sezione: la frase del profilo
   (word-highlight) e i tre passi di NextHub (pinned-chapters). Con "riduci movimento"
   e sul telefono restano ferme.
 - Dopo una modifica a CSS o JS, aggiorna il parametro `?v=` nei link di `index.html`
-  (es. `page.js?v=20261115`), così i browser scaricano subito la versione nuova.
+  (es. `page.js?v=20261216`), così i browser scaricano subito la versione nuova.
 - `assets/img/` ritratti, schermate delle app, figure dell'articolo NextHub
   (`work/`, CC BY 4.0) · `assets/icons/` favicon e icone degli strumenti ·
   `assets/fonts/` Albert Sans (licenza OFL), servito dal sito senza Google Fonts.
